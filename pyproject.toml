@@ -1,0 +1,32 @@
+[project]
+name = "cinelake"
+version = "0.3.0"
+description = "Movie recommendation using Apache Spark"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "duckdb>=1.2.0",
+  "numpy>=1.26.0",
+  "pydantic>=2.8.0",
+  "PyYAML>=6.0.2",
+  "typer>=0.12.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "ruff>=0.5.0",
+]
+
+[project.scripts]
+cinelake = "cinelake.cli:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+apps/*/node_modules/
+apps/*/dist/
+apps/*/.vite/
+
+# Local config / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Spark / Hadoop local runtime
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+_SUCCESS
+.part-*
+tmp/
+logs/
+
+# CineLake data lake
+data/raw/
+data/external/
+lake/
+exports/
+checkpoints/
+
+# Local databases / generated serving artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# OS / editor
+.DS_Store
+.AppleDouble
+.LSOverride
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker / local override files
+docker-compose.override.yml
+
+# Misc
+*.log

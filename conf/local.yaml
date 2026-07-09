@@ -1,0 +1,25 @@
+app_name: cinelake
+warehouse_dir: /workspace/spark-warehouse
+raw_dir: /workspace/data/raw/ml-25m
+lake_dir: /workspace/lake
+export_dir: /workspace/exports
+
+spark:
+  master: local[*]
+  shuffle_partitions: 96
+  driver_memory: 6g
+  local_dir: /workspace/tmp/spark
+
+movielens:
+  dataset: ml-25m
+  min_ratings_for_public_movie: 75
+  top_movie_limit: 5000
+  max_tags_per_movie: 40
+  similar_movies_per_movie: 24
+  als_active_user_limit: 10000
+  als_min_user_ratings: 20
+  als_recommendations_per_user: 20
+
+serving:
+  db_name: cinelake.sqlite
+  movie_export_limit: 5000

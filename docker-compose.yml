@@ -1,0 +1,54 @@
+services:
+  dev:
+    build:
+      context: .
+      args:
+        SPARK_VERSION: "4.1.1"
+    image: cinelake-dev:local
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      CINELAKE_CONFIG: /workspace/conf/local.yaml
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYTHONPATH: /workspace/src
+    ports:
+      - "4040:4040"
+    command: bash
+
+  api:
+    build:
+      context: ./apps/api
+    image: cinelake-api:local
+    working_dir: /app
+    volumes:
+      - ./exports/serving:/data:ro
+    environment:
+      CINELAKE_DB_PATH: /data/cinelake.sqlite
+      PORT: "4000"
+    ports:
+      - "4000:4000"
+    command: npm start
+
+  web:
+    build:
+      context: ./apps/web
+    image: cinelake-web:local
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+  web-dev:
+    profiles: ["dev"]
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile.dev
+    image: cinelake-web-dev:local
+    working_dir: /app
+    environment:
+      VITE_API_BASE_URL: http://localhost:4000
+    ports:
+      - "5174:5173"
+    depends_on:
+      - api
